@@ -1,0 +1,28 @@
+id: share_file
+namespace: fileferry.examples
+description: Select a file and share it for a limited time.
+
+inputs:
+  - id: file
+    type: FILE
+  - id: fileName
+    type: STRING
+    description: Recipient-facing name including the file extension.
+  - id: keepForDays
+    type: INT
+    defaults: 1
+    min: 1
+    max: 365
+
+tasks:
+  - id: share
+    type: com.tinysmartapps.kestra.fileferry.ShareFile
+    uploadToken: "{{ secret('FILEFERRY_TOKEN') }}"
+    from: "{{ inputs.file }}"
+    fileName: "{{ inputs.fileName }}"
+    keepForDays: "{{ inputs.keepForDays }}"
+
+outputs:
+  - id: downloadUrl
+    type: STRING
+    value: "{{ outputs.share.downloadUrl }}"

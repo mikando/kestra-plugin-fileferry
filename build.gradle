@@ -1,0 +1,50 @@
+plugins {
+    id 'java-library'
+}
+
+group = 'io.github.mikando'
+version = '1.0.0'
+description = 'Share files through expiring FileFerry links and check remaining credits in Kestra.'
+
+repositories { mavenCentral() }
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(25) }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.add('-parameters')
+}
+
+def kestraVersion = '2.1.2'
+
+dependencies {
+    annotationProcessor enforcedPlatform("io.kestra:platform:$kestraVersion")
+    annotationProcessor 'org.projectlombok:lombok'
+    annotationProcessor "io.kestra:processor:$kestraVersion"
+
+    compileOnly enforcedPlatform("io.kestra:platform:$kestraVersion")
+    compileOnly 'org.projectlombok:lombok'
+    compileOnly "io.kestra:core:$kestraVersion"
+
+    testImplementation enforcedPlatform("io.kestra:platform:$kestraVersion")
+    testImplementation "io.kestra:core:$kestraVersion"
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test { useJUnitPlatform() }
+
+jar {
+    from('LICENSE') { into 'META-INF' }
+    manifest {
+        attributes(
+            'X-Kestra-Name': project.name,
+            'X-Kestra-Title': 'FileFerry',
+            'X-Kestra-Group': 'com.tinysmartapps.kestra.fileferry',
+            'X-Kestra-Description': project.description,
+            'X-Kestra-Version': project.version
+        )
+    }
+}

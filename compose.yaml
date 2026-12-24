@@ -1,0 +1,24 @@
+services:
+  kestra:
+    image: kestra/kestra:v2.1.2
+    command: server local --tenant=main --flow-path=/examples --no-tutorials
+    ports:
+      - "127.0.0.1:8099:8080"
+    tmpfs:
+      - /tmp:exec
+    volumes:
+      - ./build/libs:/app/plugins:ro
+      - ./examples:/examples:ro
+    environment:
+      SECRET_FILEFERRY_TOKEN:
+      KESTRA_PLUGINS_AUTO_INSTALL_ENABLED: "false"
+      KESTRA_CONFIGURATION: |
+        kestra:
+          server:
+            basic-auth:
+              enabled: true
+              username: "developer@example.com"
+              password: "${KESTRA_PASSWORD:?Set KESTRA_PASSWORD first}"
+          anonymous-usage-report:
+            enabled: false
+          url: http://127.0.0.1:8099/

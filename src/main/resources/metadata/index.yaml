@@ -1,0 +1,8 @@
+group: com.tinysmartapps.kestra.fileferry
+name: "fileferry"
+title: "FileFerry"
+description: "Share files through expiring links and check remaining credits."
+body: "Use a FileFerry upload token from Settings as a Kestra secret. ShareFile accepts a file from Kestra internal storage."
+videos: []
+createdBy: "Tiny Smart Apps"
+managedBy: "Tiny Smart Apps"

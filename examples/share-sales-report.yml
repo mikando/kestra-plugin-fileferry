@@ -1,0 +1,34 @@
+id: share_sales_report
+namespace: fileferry.examples
+description: Check credits, build a small report and return a one-day link.
+
+tasks:
+  - id: credits
+    type: com.tinysmartapps.kestra.fileferry.GetCredits
+    uploadToken: "{{ secret('FILEFERRY_TOKEN') }}"
+
+  - id: report
+    type: io.kestra.plugin.core.storage.Write
+    extension: .csv
+    content: "region,orders,revenue_usd\r\nNorth,18,1260\r\nSouth,12,840\r\nWest,22,1540\r\n"
+
+  - id: share
+    type: com.tinysmartapps.kestra.fileferry.ShareFile
+    uploadToken: "{{ secret('FILEFERRY_TOKEN') }}"
+    from: "{{ outputs.report.uri }}"
+    fileName: sales-report.csv
+    keepForDays: 1
+
+outputs:
+  - id: downloadUrl
+    type: STRING
+    value: "{{ outputs.share.downloadUrl }}"
+  - id: fileSize
+    type: STRING
+    value: "{{ outputs.share.fileSize }}"
+  - id: remainingStorageByteDaysBefore
+    type: STRING
+    value: "{{ outputs.credits.remainingStorageByteDays }}"
+  - id: remainingBandwidthBytesBefore
+    type: STRING
+    value: "{{ outputs.credits.remainingBandwidthBytes }}"

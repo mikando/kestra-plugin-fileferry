@@ -1,0 +1,12 @@
+.local/
+.gradle/
+build/
+out/
+.idea/
+.vscode/
+*.iml
+.env*
+*.log
+*.hprof
+*.jfr
+.DS_Store
